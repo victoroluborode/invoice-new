@@ -1,59 +1,223 @@
-# InvoiceNew
+Perfect! Here's a clean README.md that focuses on your invoice generator:
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.0.
+```markdown
+# Invoice Generator
 
-## Development server
+Angular application for generating professional PDF invoices with multiple template styles.
 
-To start a local development server, run:
+## Setup
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Navigate to `http://localhost:4200/`
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Invoice PDF Generator - Documentation
 
-```bash
-ng generate component component-name
+### Overview
+
+This system generates professional PDF invoices with three template styles: **Modern**, **Classic**, and **Minimal**.
+
+---
+
+### Template Styles
+
+#### Modern (Default)
+- Blue header with white text
+- Color-coded status badge
+- Clean, professional look
+
+#### Classic
+- Double-bordered header
+- Traditional grid layout
+- Formal appearance
+
+#### Minimal
+- Simple, clean design
+- Light styling
+- Maximum whitespace
+
+---
+
+### How to Use
+
+#### Step 1: Inject the Services
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+import { InvoiceService } from './services/invoice.service';
+import { PdfGeneratorService } from './services/pdf-generator.service';
+import { Invoice, TemplateStyle } from './models/invoice.model';
+
+export class YourComponent implements OnInit {
+  invoice: Invoice | null = null;
+  selectedTemplate: TemplateStyle = 'modern';
+
+  constructor(
+    private invoiceService: InvoiceService,
+    private pdfGenerator: PdfGeneratorService
+  ) {}
+}
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+#### Step 2: Load Invoice from API
 
-```bash
-ng generate --help
+```typescript
+ngOnInit(): void {
+  this.loadInvoice();
+}
+
+loadInvoice(): void {
+  this.invoiceService.getInvoice('INV-001').subscribe({
+    next: (data) => {
+      this.invoice = data;
+    },
+    error: (err) => {
+      console.error('Error loading invoice', err);
+    }
+  });
+}
 ```
 
-## Building
+#### Step 3: Download PDF
 
-To build the project run:
+```typescript
+downloadPDF(): void {
+  if (!this.invoice) return;
+  
+  // Choose template: 'modern', 'classic', or 'minimal'
+  this.pdfGenerator.downloadPDF(this.invoice, this.selectedTemplate);
+}
+```
+
+#### Step 4: Add to Template
+
+```html
+<!-- Template Selection -->
+<select [(ngModel)]="selectedTemplate">
+  <option value="modern">Modern</option>
+  <option value="classic">Classic</option>
+  <option value="minimal">Minimal</option>
+</select>
+
+<!-- Download Button -->
+<button (click)="downloadPDF()">Download PDF</button>
+```
+
+---
+
+### Complete Example
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { InvoiceService } from './services/invoice.service';
+import { PdfGeneratorService } from './services/pdf-generator.service';
+import { Invoice, TemplateStyle } from './models/invoice.model';
+
+@Component({
+  selector: 'app-invoice',
+  standalone: true,
+  imports: [FormsModule],
+  template: `
+    @if (invoice) {
+      <div>
+        <h1>Invoice #{{ invoice.invoiceNo }}</h1>
+        
+        <select [(ngModel)]="selectedTemplate">
+          <option value="modern">Modern</option>
+          <option value="classic">Classic</option>
+          <option value="minimal">Minimal</option>
+        </select>
+        
+        <button (click)="downloadPDF()">Download PDF</button>
+      </div>
+    }
+  `
+})
+export class InvoiceComponent implements OnInit {
+  invoice: Invoice | null = null;
+  selectedTemplate: TemplateStyle = 'modern';
+
+  constructor(
+    private invoiceService: InvoiceService,
+    private pdfGenerator: PdfGeneratorService
+  ) {}
+
+  ngOnInit(): void {
+    this.loadInvoice();
+  }
+
+  loadInvoice(): void {
+    this.invoiceService.getInvoice('INV-001').subscribe({
+      next: (data) => {
+        this.invoice = data;
+      },
+      error: (err) => {
+        console.error('Error loading invoice', err);
+      }
+    });
+  }
+
+  downloadPDF(): void {
+    if (!this.invoice) return;
+    this.pdfGenerator.downloadPDF(this.invoice, this.selectedTemplate);
+  }
+}
+```
+
+---
+
+### Invoice Data Structure
+
+The API should return invoice data in this format:
+
+```typescript
+{
+  invoiceNo: "INV-2025-001",
+  customer: "Client Name",
+  dateIssued: "2025-10-08",
+  dueDate: "2025-11-08",
+  status: "Awaiting Payment",
+  paymentAccount: "Bank: Zenith Bank, Account No: 1234567890",
+  items: [
+    {
+      name: "Service Name",
+      quantity: 5,
+      price: 50000,
+      total: 250000
+    }
+  ],
+  discount: 5000,
+  tax: 18375,
+  shippingFee: 0,
+  totalAmount: 263375
+}
+```
+
+---
+
+### That's It!
+
+Just follow these 4 steps:
+1. Inject services
+2. Load invoice from API
+3. Call `downloadPDF()` method
+4. Add button to template
+
+The PDF will automatically download with your chosen template style.
+
+---
+
+## Build
 
 ```bash
 ng build
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Just copy and paste this into your `README.md` file!
