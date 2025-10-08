@@ -1,6 +1,6 @@
-Perfect! Here's a clean README.md that focuses on your invoice generator:
 
-```markdown
+
+```
 # Invoice Generator
 
 Angular application for generating professional PDF invoices with multiple template styles.
@@ -27,19 +27,9 @@ This system generates professional PDF invoices with three template styles: **Mo
 ### Template Styles
 
 #### Modern (Default)
-- Blue header with white text
-- Color-coded status badge
-- Clean, professional look
-
 #### Classic
-- Double-bordered header
-- Traditional grid layout
-- Formal appearance
-
 #### Minimal
-- Simple, clean design
-- Light styling
-- Maximum whitespace
+
 
 ---
 
@@ -68,11 +58,12 @@ export class YourComponent implements OnInit {
 
 ```typescript
 ngOnInit(): void {
+  const invoiceId = 'INV-001' // Get this from route parameter
   this.loadInvoice();
 }
 
 loadInvoice(): void {
-  this.invoiceService.getInvoice('INV-001').subscribe({
+  this.invoiceService.getInvoice(invoiceId).subscribe({
     next: (data) => {
       this.invoice = data;
     },
@@ -198,26 +189,3 @@ The API should return invoice data in this format:
   totalAmount: 263375
 }
 ```
-
----
-
-### That's It!
-
-Just follow these 4 steps:
-1. Inject services
-2. Load invoice from API
-3. Call `downloadPDF()` method
-4. Add button to template
-
-The PDF will automatically download with your chosen template style.
-
----
-
-## Build
-
-```bash
-ng build
-```
-```
-
-Just copy and paste this into your `README.md` file!
