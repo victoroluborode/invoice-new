@@ -1,21 +1,3 @@
-
-
-```
-# Invoice Generator
-
-Angular application for generating professional PDF invoices with multiple template styles.
-
-## Setup
-
-```bash
-npm install
-ng serve
-```
-
-Navigate to `http://localhost:4200/`
-
----
-
 ## Invoice PDF Generator - Documentation
 
 ### Overview
