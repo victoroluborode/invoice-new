@@ -2,15 +2,17 @@
 
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-// 1. Check this import path is correct!
+import { InvoiceViewerComponent } from './components/invoice-viewer/invoice-viewer.component';
 
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  // 2. Ensure InvoiceViewerComponent is listed here:
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
+  imports: [RouterOutlet, InvoiceViewerComponent],
+  template: `
+    <router-outlet></router-outlet>
+    <app-invoice-viewer></app-invoice-viewer>
+  `,
   styleUrls: ['./app.css'],
 })
 export class AppComponent {

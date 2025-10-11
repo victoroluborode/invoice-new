@@ -1,0 +1,62 @@
+<div class="container">
+    @if (loading) {
+    <div class="loading">
+        <p>Loading invoice...</p>
+    </div>
+    }
+
+    @if (invoice && !loading) {
+    <div class="invoice">
+        <div class="header">
+            <h1>Invoice #{{ invoice.invoiceNo }}</h1>
+            <div class="status">{{ invoice.status }}</div>
+        </div>
+
+        <div class="section">
+            <h3>Bill To</h3>
+            <p class="client">{{ invoice.customer }}</p>
+        </div>
+
+        <div class="dates">
+            <div>
+                <strong>Issue Date:</strong> {{ invoice.dateIssued }}
+            </div>
+            <div>
+                <strong>Due Date:</strong> {{ invoice.dueDate }}
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Items</h3>
+            <div class="items">
+                @for (item of invoice.items; track item.name) {
+                <div class="item">
+                    <div class="item-name">{{ item.name }}</div>
+                    <div class="item-details">
+                        {{ item.quantity }} × ₦{{ item.price | number:'1.2-2' }}
+                    </div>
+                    <div class="item-total">₦{{ item.total | number:'1.2-2' }}</div>
+                </div>
+                }
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>PDF Template</h3>
+            <select [(ngModel)]="selectedTemplate" class="template-select">
+                @for (template of templates; track template.value) {
+                <option [value]="template.value">
+                    {{ template.label }}
+                </option>
+                }
+            </select>
+        </div>
+
+        <div class="actions">
+            <button (click)="downloadPDF()" class="download-btn">
+                Download PDF
+            </button>
+        </div>
+    </div>
+    }
+</div>
